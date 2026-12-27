@@ -1,0 +1,189 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Pokemon TCG Stock Binder - Jungle</title>
+<style>
+  :root { color-scheme: dark; }
+  * { box-sizing: border-box; }
+  body { margin: 0; font-family: system-ui, -apple-system, Segoe UI, Roboto, sans-serif; background: #0b1120; color: #f1f5f9; }
+  header { position: sticky; top: 0; z-index: 20; background: rgba(15,23,42,.95); backdrop-filter: blur(8px); border-bottom: 1px solid #1e293b; padding: 14px 16px; }
+  .wrap { max-width: 1400px; margin: 0 auto; }
+  .top { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px; }
+  h1 { margin: 0; font-size: 18px; color: #fbbf24; }
+  .sub { font-size: 12px; color: #94a3b8; margin-top: 2px; }
+  .controls { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 10px; align-items: center; }
+  input, select { background: #020617; border: 1px solid #334155; color: #f8fafc; border-radius: 8px; padding: 8px 10px; font-size: 13px; }
+  input { flex: 1; min-width: 200px; }
+  .pills { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 10px; max-height: 92px; overflow-y: auto; }
+  .pill { border: 1px solid #334155; background: #0f172a; color: #cbd5e1; border-radius: 999px; padding: 4px 10px; font-size: 11px; cursor: pointer; }
+  .pill.active { background: #fbbf24; color: #0f172a; border-color: #fbbf24; font-weight: 700; }
+  .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(165px, 1fr)); gap: 12px; padding: 16px; max-width: 1400px; margin: 0 auto; }
+  .card { background: #0f172a; border: 1px solid #1e293b; border-radius: 12px; padding: 10px; display: flex; flex-direction: column; gap: 6px; cursor: pointer; transition: border-color .15s, transform .15s; }
+  .card:hover { border-color: #475569; transform: translateY(-1px); }
+  .card.picked { border-color: #34d399; box-shadow: 0 0 0 2px rgba(52,211,153,.35); }
+  .card.hidden { display: none; }
+  .art { width: 100%; aspect-ratio: 63/88; background: #020617; border-radius: 8px; overflow: hidden; display: flex; align-items: center; justify-content: center; }
+  .art img { width: 100%; height: 100%; object-fit: contain; display: block; }
+  .name { font-weight: 700; font-size: 13px; line-height: 1.25; }
+  .meta { font-size: 11px; color: #94a3b8; }
+  .tags { display: flex; flex-wrap: wrap; gap: 4px; margin-top: auto; }
+  .tag { font-size: 10px; padding: 2px 6px; border-radius: 6px; background: #1e293b; color: #e2e8f0; font-weight: 600; }
+  .tag.holo { background: rgba(168,85,247,.25); color: #e9d5ff; }
+  .tag.cond { background: rgba(14,165,233,.2); color: #7dd3fc; }
+  .tag.qty { background: rgba(251,191,36,.2); color: #fde68a; }
+  .price { font-family: ui-monospace, monospace; font-weight: 700; font-size: 13px; color: #34d399; }
+  .wantbar { position: fixed; bottom: 16px; left: 50%; transform: translateX(-50%); background: #10b981; color: #022c22; font-weight: 700; padding: 10px 18px; border-radius: 999px; box-shadow: 0 10px 30px rgba(0,0,0,.5); display: none; align-items: center; gap: 12px; z-index: 30; font-size: 13px; }
+  .wantbar button { background: #022c22; color: #fff; border: 0; border-radius: 999px; padding: 6px 12px; cursor: pointer; font-weight: 700; font-size: 12px; }
+</style>
+</head>
+<body>
+<header>
+  <div class="wrap">
+    <div class="top">
+      <div>
+        <h1>Pokemon TCG Stock Binder - Jungle</h1>
+        <div class="sub">36 unique cards · 459 total copies · Updated 27 Dec 2026 · Search &amp; tap cards to copy a want list</div>
+      </div>
+      <div id="shownCount" class="sub">Showing 36 of 36 cards</div>
+    </div>
+    <div class="controls">
+      <input id="q" type="search" placeholder="Search card name, set, or #number..." />
+      <select id="finish">
+        <option value="">All Finishes</option>
+        <option value="Normal">Normal</option>
+        <option value="Holo">Holo</option>
+        <option value="Reverse Holo">Reverse Holo</option>
+      </select>
+      <select id="sort">
+        <option value="default">Sort: Set &amp; Card #</option>
+        <option value="price_desc">Sort: Price (High -> Low)</option>
+        <option value="name">Sort: Name (A -> Z)</option>
+      </select>
+    </div>
+    <div id="setPills" class="pills"></div>
+  </div>
+</header>
+<main id="grid" class="grid">
+<div class="card" data-i="0" data-s="Jungle" data-v="Normal" data-n="jolteon" data-q="2" data-p="12.30" data-k="jolteon jungle 20/64 normal" data-w="Jungle #20/64 Jolteon (Normal, NM) - £12.30"><div class="art"><img src="thumbs/base2-20_f1df7c56.jpg" alt="Jolteon" loading="lazy" decoding="async" /></div><div class="name">Jolteon</div><div class="meta">Jungle · #20/64</div><div class="price">£12.30</div><div class="tags"><span class="tag">Normal</span><span class="tag cond">NM</span><span class="tag qty">×2</span></div></div>
+<div class="card" data-i="1" data-s="Jungle" data-v="Normal" data-n="mr. mime" data-q="1" data-p="8.23" data-k="mr. mime jungle 22/64 normal" data-w="Jungle #22/64 Mr. Mime (Normal, LP) - £8.23"><div class="art"><img src="thumbs/base2-22_baa62b40.jpg" alt="Mr. Mime" loading="lazy" decoding="async" /></div><div class="name">Mr. Mime</div><div class="meta">Jungle · #22/64</div><div class="price">£8.23</div><div class="tags"><span class="tag">Normal</span><span class="tag cond">LP</span><span class="tag qty">×1</span></div></div>
+<div class="card" data-i="2" data-s="Jungle" data-v="Normal" data-n="pidgeot" data-q="1" data-p="6.08" data-k="pidgeot jungle 24/64 normal" data-w="Jungle #24/64 Pidgeot (Normal, LP) - £6.08"><div class="art"><img src="thumbs/base2-24_48655b60.jpg" alt="Pidgeot" loading="lazy" decoding="async" /></div><div class="name">Pidgeot</div><div class="meta">Jungle · #24/64</div><div class="price">£6.08</div><div class="tags"><span class="tag">Normal</span><span class="tag cond">LP</span><span class="tag qty">×1</span></div></div>
+<div class="card" data-i="3" data-s="Jungle" data-v="Normal" data-n="venomoth" data-q="1" data-p="5.11" data-k="venomoth jungle 29/64 normal" data-w="Jungle #29/64 Venomoth (Normal, LP) - £5.11"><div class="art"><img src="thumbs/base2-29_eb80e295.jpg" alt="Venomoth" loading="lazy" decoding="async" /></div><div class="name">Venomoth</div><div class="meta">Jungle · #29/64</div><div class="price">£5.11</div><div class="tags"><span class="tag">Normal</span><span class="tag cond">LP</span><span class="tag qty">×1</span></div></div>
+<div class="card" data-i="4" data-s="Jungle" data-v="Normal" data-n="butterfree" data-q="4" data-p="2.12" data-k="butterfree jungle 33/64 normal" data-w="Jungle #33/64 Butterfree (Normal, LP) - £2.12"><div class="art"><img src="thumbs/base2-33_18a2b772.jpg" alt="Butterfree" loading="lazy" decoding="async" /></div><div class="name">Butterfree</div><div class="meta">Jungle · #33/64</div><div class="price">£2.12</div><div class="tags"><span class="tag">Normal</span><span class="tag cond">LP</span><span class="tag qty">×4</span></div></div>
+<div class="card" data-i="5" data-s="Jungle" data-v="Normal" data-n="dodrio" data-q="2" data-p="2.32" data-k="dodrio jungle 34/64 normal" data-w="Jungle #34/64 Dodrio (Normal, NM) - £2.32"><div class="art"><img src="thumbs/base2-34_eb04b85b.jpg" alt="Dodrio" loading="lazy" decoding="async" /></div><div class="name">Dodrio</div><div class="meta">Jungle · #34/64</div><div class="price">£2.32</div><div class="tags"><span class="tag">Normal</span><span class="tag cond">NM</span><span class="tag qty">×2</span></div></div>
+<div class="card" data-i="6" data-s="Jungle" data-v="Normal" data-n="exeggutor" data-q="3" data-p="1.78" data-k="exeggutor jungle 35/64 normal" data-w="Jungle #35/64 Exeggutor (Normal, LP) - £1.78"><div class="art"><img src="thumbs/base2-35_58b285d3.jpg" alt="Exeggutor" loading="lazy" decoding="async" /></div><div class="name">Exeggutor</div><div class="meta">Jungle · #35/64</div><div class="price">£1.78</div><div class="tags"><span class="tag">Normal</span><span class="tag cond">LP</span><span class="tag qty">×3</span></div></div>
+<div class="card" data-i="7" data-s="Jungle" data-v="Normal" data-n="gloom" data-q="10" data-p="1.68" data-k="gloom jungle 37/64 normal" data-w="Jungle #37/64 Gloom (Normal, LP) - £1.68"><div class="art"><img src="thumbs/base2-37_4763987f.jpg" alt="Gloom" loading="lazy" decoding="async" /></div><div class="name">Gloom</div><div class="meta">Jungle · #37/64</div><div class="price">£1.68</div><div class="tags"><span class="tag">Normal</span><span class="tag cond">LP</span><span class="tag qty">×10</span></div></div>
+<div class="card" data-i="8" data-s="Jungle" data-v="Normal" data-n="lickitung" data-q="7" data-p="1.76" data-k="lickitung jungle 38/64 normal" data-w="Jungle #38/64 Lickitung (Normal, LP) - £1.76"><div class="art"><img src="thumbs/base2-38_c35af755.jpg" alt="Lickitung" loading="lazy" decoding="async" /></div><div class="name">Lickitung</div><div class="meta">Jungle · #38/64</div><div class="price">£1.76</div><div class="tags"><span class="tag">Normal</span><span class="tag cond">LP</span><span class="tag qty">×7</span></div></div>
+<div class="card" data-i="9" data-s="Jungle" data-v="Normal" data-n="marowak" data-q="8" data-p="1.84" data-k="marowak jungle 39/64 normal" data-w="Jungle #39/64 Marowak (Normal, LP) - £1.84"><div class="art"><img src="thumbs/base2-39_6e29764a.jpg" alt="Marowak" loading="lazy" decoding="async" /></div><div class="name">Marowak</div><div class="meta">Jungle · #39/64</div><div class="price">£1.84</div><div class="tags"><span class="tag">Normal</span><span class="tag cond">LP</span><span class="tag qty">×8</span></div></div>
+<div class="card" data-i="10" data-s="Jungle" data-v="Normal" data-n="nidorina" data-q="6" data-p="1.49" data-k="nidorina jungle 40/64 normal" data-w="Jungle #40/64 Nidorina (Normal, LP) - £1.49"><div class="art"><img src="thumbs/base2-40_36d2ee3b.jpg" alt="Nidorina" loading="lazy" decoding="async" /></div><div class="name">Nidorina</div><div class="meta">Jungle · #40/64</div><div class="price">£1.49</div><div class="tags"><span class="tag">Normal</span><span class="tag cond">LP</span><span class="tag qty">×6</span></div></div>
+<div class="card" data-i="11" data-s="Jungle" data-v="Normal" data-n="parasect" data-q="6" data-p="1.53" data-k="parasect jungle 41/64 normal" data-w="Jungle #41/64 Parasect (Normal, LP) - £1.53"><div class="art"><img src="thumbs/base2-41_743a123a.jpg" alt="Parasect" loading="lazy" decoding="async" /></div><div class="name">Parasect</div><div class="meta">Jungle · #41/64</div><div class="price">£1.53</div><div class="tags"><span class="tag">Normal</span><span class="tag cond">LP</span><span class="tag qty">×6</span></div></div>
+<div class="card" data-i="12" data-s="Jungle" data-v="Normal" data-n="persian" data-q="3" data-p="1.66" data-k="persian jungle 42/64 normal" data-w="Jungle #42/64 Persian (Normal, LP) - £1.66"><div class="art"><img src="thumbs/base2-42_a6e2ed1f.jpg" alt="Persian" loading="lazy" decoding="async" /></div><div class="name">Persian</div><div class="meta">Jungle · #42/64</div><div class="price">£1.66</div><div class="tags"><span class="tag">Normal</span><span class="tag cond">LP</span><span class="tag qty">×3</span></div></div>
+<div class="card" data-i="13" data-s="Jungle" data-v="Normal" data-n="primeape" data-q="13" data-p="1.73" data-k="primeape jungle 43/64 normal" data-w="Jungle #43/64 Primeape (Normal, LP) - £1.73"><div class="art"><img src="thumbs/base2-43_7d3f8edd.jpg" alt="Primeape" loading="lazy" decoding="async" /></div><div class="name">Primeape</div><div class="meta">Jungle · #43/64</div><div class="price">£1.73</div><div class="tags"><span class="tag">Normal</span><span class="tag cond">LP</span><span class="tag qty">×13</span></div></div>
+<div class="card" data-i="14" data-s="Jungle" data-v="Normal" data-n="rapidash" data-q="3" data-p="2.38" data-k="rapidash jungle 44/64 normal" data-w="Jungle #44/64 Rapidash (Normal, NM) - £2.38"><div class="art"><img src="thumbs/base2-44_715e36ad.jpg" alt="Rapidash" loading="lazy" decoding="async" /></div><div class="name">Rapidash</div><div class="meta">Jungle · #44/64</div><div class="price">£2.38</div><div class="tags"><span class="tag">Normal</span><span class="tag cond">NM</span><span class="tag qty">×3</span></div></div>
+<div class="card" data-i="15" data-s="Jungle" data-v="Normal" data-n="rapidash" data-q="16" data-p="1.95" data-k="rapidash jungle 44/64 normal" data-w="Jungle #44/64 Rapidash (Normal, LP) - £1.95"><div class="art"><img src="thumbs/base2-44_715e36ad.jpg" alt="Rapidash" loading="lazy" decoding="async" /></div><div class="name">Rapidash</div><div class="meta">Jungle · #44/64</div><div class="price">£1.95</div><div class="tags"><span class="tag">Normal</span><span class="tag cond">LP</span><span class="tag qty">×16</span></div></div>
+<div class="card" data-i="16" data-s="Jungle" data-v="Normal" data-n="rhydon" data-q="7" data-p="1.75" data-k="rhydon jungle 45/64 normal" data-w="Jungle #45/64 Rhydon (Normal, LP) - £1.75"><div class="art"><img src="thumbs/base2-45_93254d7d.jpg" alt="Rhydon" loading="lazy" decoding="async" /></div><div class="name">Rhydon</div><div class="meta">Jungle · #45/64</div><div class="price">£1.75</div><div class="tags"><span class="tag">Normal</span><span class="tag cond">LP</span><span class="tag qty">×7</span></div></div>
+<div class="card" data-i="17" data-s="Jungle" data-v="Normal" data-n="seaking" data-q="2" data-p="1.72" data-k="seaking jungle 46/64 normal" data-w="Jungle #46/64 Seaking (Normal, LP) - £1.72"><div class="art"><img src="thumbs/base2-46_05770d44.jpg" alt="Seaking" loading="lazy" decoding="async" /></div><div class="name">Seaking</div><div class="meta">Jungle · #46/64</div><div class="price">£1.72</div><div class="tags"><span class="tag">Normal</span><span class="tag cond">LP</span><span class="tag qty">×2</span></div></div>
+<div class="card" data-i="18" data-s="Jungle" data-v="Normal" data-n="tauros" data-q="7" data-p="1.81" data-k="tauros jungle 47/64 normal" data-w="Jungle #47/64 Tauros (Normal, LP) - £1.81"><div class="art"><img src="thumbs/base2-47_fe1ef12c.jpg" alt="Tauros" loading="lazy" decoding="async" /></div><div class="name">Tauros</div><div class="meta">Jungle · #47/64</div><div class="price">£1.81</div><div class="tags"><span class="tag">Normal</span><span class="tag cond">LP</span><span class="tag qty">×7</span></div></div>
+<div class="card" data-i="19" data-s="Jungle" data-v="Normal" data-n="weepinbell" data-q="2" data-p="1.98" data-k="weepinbell jungle 48/64 normal" data-w="Jungle #48/64 Weepinbell (Normal, NM) - £1.98"><div class="art"><img src="thumbs/base2-48_ddd25a33.jpg" alt="Weepinbell" loading="lazy" decoding="async" /></div><div class="name">Weepinbell</div><div class="meta">Jungle · #48/64</div><div class="price">£1.98</div><div class="tags"><span class="tag">Normal</span><span class="tag cond">NM</span><span class="tag qty">×2</span></div></div>
+<div class="card" data-i="20" data-s="Jungle" data-v="Normal" data-n="weepinbell" data-q="4" data-p="1.62" data-k="weepinbell jungle 48/64 normal" data-w="Jungle #48/64 Weepinbell (Normal, LP) - £1.62"><div class="art"><img src="thumbs/base2-48_ddd25a33.jpg" alt="Weepinbell" loading="lazy" decoding="async" /></div><div class="name">Weepinbell</div><div class="meta">Jungle · #48/64</div><div class="price">£1.62</div><div class="tags"><span class="tag">Normal</span><span class="tag cond">LP</span><span class="tag qty">×4</span></div></div>
+<div class="card" data-i="21" data-s="Jungle" data-v="Normal" data-n="bellsprout" data-q="14" data-p="1.49" data-k="bellsprout jungle 49/64 normal" data-w="Jungle #49/64 Bellsprout (Normal, LP) - £1.49"><div class="art"><img src="thumbs/base2-49_74108140.jpg" alt="Bellsprout" loading="lazy" decoding="async" /></div><div class="name">Bellsprout</div><div class="meta">Jungle · #49/64</div><div class="price">£1.49</div><div class="tags"><span class="tag">Normal</span><span class="tag cond">LP</span><span class="tag qty">×14</span></div></div>
+<div class="card" data-i="22" data-s="Jungle" data-v="Normal" data-n="cubone" data-q="26" data-p="1.80" data-k="cubone jungle 50/64 normal" data-w="Jungle #50/64 Cubone (Normal, LP) - £1.80"><div class="art"><img src="thumbs/base2-50_15e15e50.jpg" alt="Cubone" loading="lazy" decoding="async" /></div><div class="name">Cubone</div><div class="meta">Jungle · #50/64</div><div class="price">£1.80</div><div class="tags"><span class="tag">Normal</span><span class="tag cond">LP</span><span class="tag qty">×26</span></div></div>
+<div class="card" data-i="23" data-s="Jungle" data-v="Normal" data-n="eevee" data-q="39" data-p="2.02" data-k="eevee jungle 51/64 normal" data-w="Jungle #51/64 Eevee (Normal, LP) - £2.02"><div class="art"><img src="thumbs/base2-51_9ff9041f.jpg" alt="Eevee" loading="lazy" decoding="async" /></div><div class="name">Eevee</div><div class="meta">Jungle · #51/64</div><div class="price">£2.02</div><div class="tags"><span class="tag">Normal</span><span class="tag cond">LP</span><span class="tag qty">×39</span></div></div>
+<div class="card" data-i="24" data-s="Jungle" data-v="Normal" data-n="exeggcute" data-q="20" data-p="1.49" data-k="exeggcute jungle 52/64 normal" data-w="Jungle #52/64 Exeggcute (Normal, LP) - £1.49"><div class="art"><img src="thumbs/base2-52_0497e893.jpg" alt="Exeggcute" loading="lazy" decoding="async" /></div><div class="name">Exeggcute</div><div class="meta">Jungle · #52/64</div><div class="price">£1.49</div><div class="tags"><span class="tag">Normal</span><span class="tag cond">LP</span><span class="tag qty">×20</span></div></div>
+<div class="card" data-i="25" data-s="Jungle" data-v="Normal" data-n="jigglypuff" data-q="1" data-p="1.87" data-k="jigglypuff jungle 54/64 normal" data-w="Jungle #54/64 Jigglypuff (Normal, NM) - £1.87"><div class="art"><img src="thumbs/base2-54_16a86786.jpg" alt="Jigglypuff" loading="lazy" decoding="async" /></div><div class="name">Jigglypuff</div><div class="meta">Jungle · #54/64</div><div class="price">£1.87</div><div class="tags"><span class="tag">Normal</span><span class="tag cond">NM</span><span class="tag qty">×1</span></div></div>
+<div class="card" data-i="26" data-s="Jungle" data-v="Normal" data-n="mankey" data-q="17" data-p="1.49" data-k="mankey jungle 55/64 normal" data-w="Jungle #55/64 Mankey (Normal, LP) - £1.49"><div class="art"><img src="thumbs/base2-55_1d16c187.jpg" alt="Mankey" loading="lazy" decoding="async" /></div><div class="name">Mankey</div><div class="meta">Jungle · #55/64</div><div class="price">£1.49</div><div class="tags"><span class="tag">Normal</span><span class="tag cond">LP</span><span class="tag qty">×17</span></div></div>
+<div class="card" data-i="27" data-s="Jungle" data-v="Normal" data-n="meowth" data-q="30" data-p="1.60" data-k="meowth jungle 56/64 normal" data-w="Jungle #56/64 Meowth (Normal, LP) - £1.60"><div class="art"><img src="thumbs/base2-56_cbdd5fab.jpg" alt="Meowth" loading="lazy" decoding="async" /></div><div class="name">Meowth</div><div class="meta">Jungle · #56/64</div><div class="price">£1.60</div><div class="tags"><span class="tag">Normal</span><span class="tag cond">LP</span><span class="tag qty">×30</span></div></div>
+<div class="card" data-i="28" data-s="Jungle" data-v="Normal" data-n="nidoran ♀" data-q="30" data-p="1.49" data-k="nidoran ♀ jungle 57/64 normal" data-w="Jungle #57/64 Nidoran ♀ (Normal, LP) - £1.49"><div class="art"><img src="thumbs/base2-57_f5dc97bf.jpg" alt="Nidoran ♀" loading="lazy" decoding="async" /></div><div class="name">Nidoran ♀</div><div class="meta">Jungle · #57/64</div><div class="price">£1.49</div><div class="tags"><span class="tag">Normal</span><span class="tag cond">LP</span><span class="tag qty">×30</span></div></div>
+<div class="card" data-i="29" data-s="Jungle" data-v="Normal" data-n="oddish" data-q="24" data-p="1.49" data-k="oddish jungle 58/64 normal" data-w="Jungle #58/64 Oddish (Normal, LP) - £1.49"><div class="art"><img src="thumbs/base2-58_42308891.jpg" alt="Oddish" loading="lazy" decoding="async" /></div><div class="name">Oddish</div><div class="meta">Jungle · #58/64</div><div class="price">£1.49</div><div class="tags"><span class="tag">Normal</span><span class="tag cond">LP</span><span class="tag qty">×24</span></div></div>
+<div class="card" data-i="30" data-s="Jungle" data-v="Normal" data-n="paras" data-q="10" data-p="1.49" data-k="paras jungle 59/64 normal" data-w="Jungle #59/64 Paras (Normal, LP) - £1.49"><div class="art"><img src="thumbs/base2-59_e6535922.jpg" alt="Paras" loading="lazy" decoding="async" /></div><div class="name">Paras</div><div class="meta">Jungle · #59/64</div><div class="price">£1.49</div><div class="tags"><span class="tag">Normal</span><span class="tag cond">LP</span><span class="tag qty">×10</span></div></div>
+<div class="card" data-i="31" data-s="Jungle" data-v="Normal" data-n="pikachu" data-q="21" data-p="3.17" data-k="pikachu jungle 60/64 normal" data-w="Jungle #60/64 Pikachu (Normal, LP) - £3.17"><div class="art"><img src="thumbs/base2-60_09377296.jpg" alt="Pikachu" loading="lazy" decoding="async" /></div><div class="name">Pikachu</div><div class="meta">Jungle · #60/64</div><div class="price">£3.17</div><div class="tags"><span class="tag">Normal</span><span class="tag cond">LP</span><span class="tag qty">×21</span></div></div>
+<div class="card" data-i="32" data-s="Jungle" data-v="Normal" data-n="rhyhorn" data-q="13" data-p="1.49" data-k="rhyhorn jungle 61/64 normal" data-w="Jungle #61/64 Rhyhorn (Normal, LP) - £1.49"><div class="art"><img src="thumbs/base2-61_bc3d1b1a.jpg" alt="Rhyhorn" loading="lazy" decoding="async" /></div><div class="name">Rhyhorn</div><div class="meta">Jungle · #61/64</div><div class="price">£1.49</div><div class="tags"><span class="tag">Normal</span><span class="tag cond">LP</span><span class="tag qty">×13</span></div></div>
+<div class="card" data-i="33" data-s="Jungle" data-v="Normal" data-n="spearow" data-q="30" data-p="1.49" data-k="spearow jungle 62/64 normal" data-w="Jungle #62/64 Spearow (Normal, LP) - £1.49"><div class="art"><img src="thumbs/base2-62_29e543e1.jpg" alt="Spearow" loading="lazy" decoding="async" /></div><div class="name">Spearow</div><div class="meta">Jungle · #62/64</div><div class="price">£1.49</div><div class="tags"><span class="tag">Normal</span><span class="tag cond">LP</span><span class="tag qty">×30</span></div></div>
+<div class="card" data-i="34" data-s="Jungle" data-v="Normal" data-n="venonat" data-q="35" data-p="1.53" data-k="venonat jungle 63/64 normal" data-w="Jungle #63/64 Venonat (Normal, NM) - £1.53"><div class="art"><img src="thumbs/base2-63_4a48eb19.jpg" alt="Venonat" loading="lazy" decoding="async" /></div><div class="name">Venonat</div><div class="meta">Jungle · #63/64</div><div class="price">£1.53</div><div class="tags"><span class="tag">Normal</span><span class="tag cond">NM</span><span class="tag qty">×35</span></div></div>
+<div class="card" data-i="35" data-s="Jungle" data-v="Normal" data-n="poké ball" data-q="41" data-p="1.56" data-k="poké ball jungle 64/64 normal" data-w="Jungle #64/64 Poké Ball (Normal, LP) - £1.56"><div class="art"><img src="thumbs/base2-64_0931de5c.jpg" alt="Poké Ball" loading="lazy" decoding="async" /></div><div class="name">Poké Ball</div><div class="meta">Jungle · #64/64</div><div class="price">£1.56</div><div class="tags"><span class="tag">Normal</span><span class="tag cond">LP</span><span class="tag qty">×41</span></div></div>
+</main>
+<div id="wantbar" class="wantbar">
+  <span id="wantText">0 cards selected</span>
+  <button id="copyWant">Copy Want List</button>
+  <button id="clearWant" style="background:rgba(2,44,34,.25);color:#022c22">Clear</button>
+</div>
+<script>
+const grid = document.getElementById('grid');
+const cards = [...grid.querySelectorAll('.card')];
+let activeSet = '';
+const picked = new Set();
+const setCounts = new Map();
+cards.forEach(el => {
+  const sn = el.dataset.s;
+  setCounts.set(sn, (setCounts.get(sn) || 0) + Number(el.dataset.q || 1));
+  el.onclick = () => {
+    const id = el.dataset.i;
+    if (picked.has(id)) picked.delete(id); else picked.add(id);
+    el.classList.toggle('picked');
+    updateWantbar();
+  };
+});
+
+function renderPills() {
+  const box = document.getElementById('setPills');
+  const entries = [...setCounts.entries()].sort((a,b) => b[1] - a[1]);
+  box.innerHTML = '';
+  const allBtn = document.createElement('button');
+  allBtn.className = 'pill' + (!activeSet ? ' active' : '');
+  allBtn.textContent = 'All Sets (' + cards.length + ')';
+  allBtn.onclick = () => { activeSet = ''; renderPills(); applyFilter(); };
+  box.appendChild(allBtn);
+  entries.forEach(([sn, cnt]) => {
+    const b = document.createElement('button');
+    b.className = 'pill' + (activeSet === sn ? ' active' : '');
+    b.textContent = sn + ' (' + cnt + ')';
+    b.onclick = () => { activeSet = activeSet === sn ? '' : sn; renderPills(); applyFilter(); };
+    box.appendChild(b);
+  });
+}
+
+function applyFilter() {
+  const q = document.getElementById('q').value.trim().toLowerCase();
+  const fin = document.getElementById('finish').value;
+  const sort = document.getElementById('sort').value;
+  let shown = 0;
+  cards.forEach(el => {
+    const ok = (!activeSet || el.dataset.s === activeSet)
+      && (!fin || el.dataset.v === fin)
+      && (!q || el.dataset.k.includes(q));
+    el.classList.toggle('hidden', !ok);
+    if (ok) shown++;
+  });
+  const sorted = [...cards];
+  if (sort === 'price_desc') sorted.sort((a,b) => Number(b.dataset.p) - Number(a.dataset.p));
+  else if (sort === 'name') sorted.sort((a,b) => a.dataset.n.localeCompare(b.dataset.n));
+  else sorted.sort((a,b) => Number(a.dataset.i) - Number(b.dataset.i));
+  sorted.forEach(el => grid.appendChild(el));
+  document.getElementById('shownCount').textContent = 'Showing ' + shown + ' of ' + cards.length + ' cards';
+}
+
+function updateWantbar() {
+  const bar = document.getElementById('wantbar');
+  bar.style.display = picked.size ? 'flex' : 'none';
+  document.getElementById('wantText').textContent = picked.size + ' card' + (picked.size === 1 ? '' : 's') + ' selected';
+}
+
+document.getElementById('copyWant').onclick = async () => {
+  const lines = cards.filter(el => picked.has(el.dataset.i)).map(el => el.dataset.w);
+  const txt = 'Interested in these cards:\n' + lines.join('\n');
+  try { await navigator.clipboard.writeText(txt); alert('Copied want list to clipboard! Paste it back in your message.'); }
+  catch (_) { prompt('Copy this want list:', txt); }
+};
+document.getElementById('clearWant').onclick = () => {
+  picked.clear();
+  cards.forEach(el => el.classList.remove('picked'));
+  updateWantbar();
+};
+document.getElementById('q').oninput = applyFilter;
+document.getElementById('finish').onchange = applyFilter;
+document.getElementById('sort').onchange = applyFilter;
+renderPills();
+</script>
+</body>
+</html>
